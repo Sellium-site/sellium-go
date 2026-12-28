@@ -81,7 +81,7 @@ type GetGroupResponse struct {
 
 func (s *GroupsService) Get(ctx context.Context, groupID string) (*GetGroupResponse, *core.ResponseMeta, error) {
 	var out GetGroupResponse
-	meta, err := s.c.Do(ctx, "GET", "/groups/"+groupID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/groups/"+url.PathEscape(groupID), nil, nil, &out)
 	return &out, meta, err
 }
 
@@ -91,11 +91,20 @@ type UpdateGroupRequest struct {
 	ImageURL     *string `json:"image_url,omitempty"`
 	DisplayOrder *int    `json:"display_order,omitempty"`
 	IsActive     *bool   `json:"is_active,omitempty"`
+
+	// NullFields names JSON fields to send as null, which clears the stored
+	// value, for example "image_url".
+	NullFields []string `json:"-"`
+}
+
+func (r UpdateGroupRequest) MarshalJSON() ([]byte, error) {
+	type plain UpdateGroupRequest
+	return core.MarshalWithNulls(plain(r), r.NullFields)
 }
 
 func (s *GroupsService) Update(ctx context.Context, groupID string, req UpdateGroupRequest) (*GroupResponse, *core.ResponseMeta, error) {
 	var out GroupResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/groups/"+groupID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/groups/"+url.PathEscape(groupID), nil, req, &out)
 	return &out, meta, err
 }
 
@@ -109,6 +118,6 @@ type DeleteGroupResponse struct {
 
 func (s *GroupsService) Delete(ctx context.Context, groupID string) (*DeleteGroupResponse, *core.ResponseMeta, error) {
 	var out DeleteGroupResponse
-	meta, err := s.c.Do(ctx, "DELETE", "/groups/"+groupID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "DELETE", "/groups/"+url.PathEscape(groupID), nil, nil, &out)
 	return &out, meta, err
 }

@@ -4,15 +4,15 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	"github.com/Sellium-site/sellium-go"
 )
 
 func main() {
 	c := sellium.NewClient(
-		"YOUR_API_KEY",
-		"YOUR_STORE_ID",
-		sellium.WithBaseURL("https://sellium.site/api/v1"),
+		os.Getenv("SELLIUM_API_KEY"),
+		os.Getenv("SELLIUM_STORE_ID"),
 	)
 	ctx := context.Background()
 
@@ -62,4 +62,14 @@ func main() {
 		log.Fatal(err)
 	}
 	fmt.Println("Customers:", len(customers.Data.Customers))
+
+	tickets, _, err := c.Tickets.List(ctx, &sellium.ListTicketsParams{
+		Page:  1,
+		Limit: 20,
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("Tickets:", len(tickets.Data.Tickets))
+
 }

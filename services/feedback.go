@@ -64,12 +64,12 @@ type GetFeedbackResponse struct {
 
 func (s *FeedbackService) Get(ctx context.Context, feedbackID string) (*GetFeedbackResponse, *core.ResponseMeta, error) {
 	var out GetFeedbackResponse
-	meta, err := s.c.Do(ctx, "GET", "/feedback/"+feedbackID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/feedback/"+url.PathEscape(feedbackID), nil, nil, &out)
 	return &out, meta, err
 }
 
 type UpdateFeedbackRequest struct {
-	Response  *string `json:"response,omitempty"` // docs allow null/empty to remove
+	Response  *string `json:"response,omitempty"` // an empty string removes the response
 	IsVisible *bool   `json:"is_visible,omitempty"`
 }
 
@@ -80,6 +80,6 @@ type UpdateFeedbackResponse struct {
 
 func (s *FeedbackService) Update(ctx context.Context, feedbackID string, req UpdateFeedbackRequest) (*UpdateFeedbackResponse, *core.ResponseMeta, error) {
 	var out UpdateFeedbackResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/feedback/"+feedbackID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/feedback/"+url.PathEscape(feedbackID), nil, req, &out)
 	return &out, meta, err
 }

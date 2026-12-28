@@ -59,3 +59,25 @@ func (s *CustomersService) Get(ctx context.Context, email string) (*GetCustomerR
 	meta, err := s.c.Do(ctx, "GET", "/customers/"+encoded, nil, nil, &out)
 	return &out, meta, err
 }
+
+type TopupBalanceRequest struct {
+	Amount float64 `json:"amount"` // MAJOR currency units (10.00), not cents. From 5 to 1,000,000
+
+	CustomerName string         `json:"customer_name,omitempty"`
+	ReturnURL    string         `json:"return_url,omitempty"` // Sellium POSTs here when paid, not a browser redirect
+	CancelURL    string         `json:"cancel_url,omitempty"` // Sellium POSTs here on expiry or failure
+	Metadata     map[string]any `json:"metadata,omitempty"`
+}
+
+type TopupBalanceResponse struct {
+	Success bool              `json:"success"`
+	Data    core.BalanceTopup `json:"data"`
+}
+
+// TopupBalance starts a store credit top-up that the customer pays on the hosted
+// checkout. The store must have Store Balance switched on.
+func (s *CustomersService) TopupBalance(ctx context.Context, email string, req TopupBalanceRequest) (*TopupBalanceResponse, *core.ResponseMeta, error) {
+	var out TopupBalanceResponse
+	meta, err := s.c.Do(ctx, "POST", "/customers/"+url.PathEscape(email)+"/balance/topup", nil, req, &out)
+	return &out, meta, err
+}

@@ -14,7 +14,8 @@ import (
 type RateLimit struct {
 	Limit     int
 	Remaining int
-	ResetSec  int
+	// ResetSec is when the current window resets, as a Unix timestamp in seconds.
+	ResetSec int
 }
 
 type ResponseMeta struct {
@@ -73,7 +74,7 @@ func (c *Client) Do(ctx context.Context, method, path string, query url.Values, 
 	if err != nil {
 		return meta, err
 	}
-	if len(raw) == 0 {
+	if len(raw) == 0 && res.StatusCode >= 200 && res.StatusCode < 300 {
 		return meta, nil
 	}
 
@@ -92,6 +93,9 @@ func (c *Client) Do(ctx context.Context, method, path string, query url.Values, 
 				Code:    probe.Error.Code,
 				Message: probe.Error.Message,
 				Raw:     raw,
+
+				Details:    errorDetails(raw),
+				RetryAfter: retryAfter(res.Header),
 			}
 		}
 	}
@@ -122,4 +126,21 @@ func parseRateLimit(h http.Header) *RateLimit {
 		return nil
 	}
 	return &RateLimit{Limit: limit, Remaining: rem, ResetSec: reset}
+}
+
+func errorDetails(raw []byte) map[string]any {
+	var body struct {
+		Error map[string]any `json:"error"`
+	}
+	if json.Unmarshal(raw, &body) != nil {
+		return nil
+	}
+	delete(body.Error, "code")
+	delete(body.Error, "message")
+	return body.Error
+}
+
+func retryAfter(h http.Header) int {
+	n, _ := strconv.Atoi(h.Get("Retry-After"))
+	return n
 }

@@ -1,0 +1,991 @@
+{
+  "store.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "store": {
+          "id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "name": "Example Store",
+          "slug": "example-store",
+          "description": "d",
+          "custom_domain": null,
+          "support_email": "help@example.com",
+          "is_active": true,
+          "created_at": "2026-11-28T23:19:56.524Z",
+          "updated_at": "2026-12-27T23:19:56.524Z",
+          "url": "https://example-store.sellium.site",
+          "socials": {
+            "twitter": null,
+            "instagram": null,
+            "youtube": null,
+            "discord": null,
+            "telegram": null,
+            "tiktok": null
+          }
+        },
+        "stats": {
+          "total_sales": 1,
+          "total_revenue_cents": 1999,
+          "total_reviews": 1,
+          "average_rating": 5,
+          "product_count": 1,
+          "completed_orders": 1
+        }
+      }
+    }
+  },
+  "products.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "products": [
+          {
+            "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+            "name": "Key",
+            "price_in_cents": 1999,
+            "is_active": true,
+            "stock_quantity": null,
+            "delivery_type": "serials",
+            "minimum_quantity": 1,
+            "maximum_quantity": 5,
+            "group_id": "33768cf9-f96f-4317-b22e-e21dbbead4c7",
+            "variants": [
+              {
+                "id": "m",
+                "title": "Monthly",
+                "price_in_cents": 999
+              }
+            ],
+            "created_at": "2026-12-20T23:19:56.524Z",
+            "updated_at": "2026-12-20T23:19:56.524Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 1,
+          "total_pages": 1,
+          "has_more": false
+        }
+      }
+    }
+  },
+  "products.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "product": {
+          "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "group_id": "33768cf9-f96f-4317-b22e-e21dbbead4c7",
+          "name": "Key",
+          "price_in_cents": 1999,
+          "is_active": true,
+          "stock_quantity": null,
+          "delivery_type": "serials",
+          "updated_at": "2026-12-20T23:19:56.524Z",
+          "minimum_quantity": 1,
+          "maximum_quantity": 5,
+          "variants": [
+            {
+              "id": "m",
+              "title": "Monthly",
+              "price_in_cents": 999
+            }
+          ],
+          "created_at": "2026-12-20T23:19:56.524Z",
+          "available_stock": 2
+        }
+      }
+    }
+  },
+  "products.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "product": {
+          "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "name": "New",
+          "description": null,
+          "image_url": null,
+          "price_in_cents": 500,
+          "delivery_type": "service",
+          "is_active": true,
+          "stock_quantity": null,
+          "minimum_quantity": 1,
+          "maximum_quantity": null,
+          "unlisted": false,
+          "is_private": false,
+          "on_hold": false,
+          "warranty": null,
+          "product_terms": null,
+          "group_id": null,
+          "updated_at": "2026-12-28T23:20:12.680Z",
+          "created_at": "2026-12-28T23:20:12.680Z",
+          "service_message": "hi",
+          "delivery_text": null,
+          "variants": [
+            {
+              "id": "a",
+              "title": "A",
+              "price_in_cents": 1
+            }
+          ],
+          "redirect_url": null,
+          "youtube_url": null,
+          "discord_enabled": false,
+          "discord_optional": true,
+          "enable_license_system": false,
+          "license_max_devices": 1,
+          "license_expires_days": null,
+          "custom_fields": null,
+          "volume_discounts": null,
+          "payment_methods": null,
+          "webhook_urls": null
+        }
+      }
+    }
+  },
+  "products.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "product": {
+          "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "name": "New",
+          "description": null,
+          "image_url": null,
+          "price_in_cents": 700,
+          "delivery_type": "service",
+          "is_active": true,
+          "stock_quantity": null,
+          "minimum_quantity": 1,
+          "maximum_quantity": null,
+          "unlisted": false,
+          "is_private": false,
+          "on_hold": false,
+          "warranty": null,
+          "product_terms": null,
+          "group_id": null,
+          "updated_at": "2026-12-28T23:20:12.685Z",
+          "created_at": "2026-12-28T23:20:12.680Z",
+          "service_message": "hi",
+          "delivery_text": null,
+          "variants": [
+            {
+              "id": "a",
+              "title": "A",
+              "price_in_cents": 1
+            }
+          ],
+          "redirect_url": null,
+          "youtube_url": null,
+          "discord_enabled": false,
+          "discord_optional": true,
+          "enable_license_system": false,
+          "license_max_devices": 1,
+          "license_expires_days": null,
+          "custom_fields": null,
+          "volume_discounts": null,
+          "payment_methods": null,
+          "webhook_urls": null
+        }
+      }
+    }
+  },
+  "orders.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "id": "1ab13be1-c068-4f95-8fe3-6eece8f57939",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "product_id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+          "customer_email": "new@example.com",
+          "customer_name": null,
+          "quantity": 2,
+          "amount_in_cents": 1400,
+          "status": "pending",
+          "payment_method": null,
+          "payment_verified": false,
+          "delivered": false,
+          "custom_fields": null,
+          "affiliate_code": null,
+          "created_at": "2026-12-28T23:20:12.690Z",
+          "updated_at": "2026-12-28T23:20:12.690Z",
+          "product": {
+            "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+            "name": "New",
+            "price_in_cents": 700,
+            "delivery_type": "service",
+            "image_url": null
+          }
+        }
+      }
+    }
+  },
+  "orders.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "id": "1ab13be1-c068-4f95-8fe3-6eece8f57939",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "product_id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+          "customer_email": "new@example.com",
+          "customer_name": null,
+          "quantity": 2,
+          "amount_in_cents": 1400,
+          "status": "pending",
+          "payment_method": null,
+          "payment_verified": false,
+          "delivered": false,
+          "custom_fields": null,
+          "affiliate_code": null,
+          "created_at": "2026-12-28T23:20:12.690Z",
+          "updated_at": "2026-12-28T23:20:12.690Z",
+          "transaction_id": "txn_1",
+          "product": {
+            "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+            "name": "New",
+            "price_in_cents": 700,
+            "delivery_type": "service",
+            "image_url": null
+          }
+        }
+      }
+    }
+  },
+  "orders.complete": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "id": "1ab13be1-c068-4f95-8fe3-6eece8f57939",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "product_id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+          "customer_email": "new@example.com",
+          "customer_name": null,
+          "quantity": 2,
+          "amount_in_cents": 1400,
+          "status": "completed",
+          "payment_method": null,
+          "payment_verified": true,
+          "delivered": false,
+          "custom_fields": null,
+          "affiliate_code": null,
+          "created_at": "2026-12-28T23:20:12.690Z",
+          "updated_at": "2026-12-28T23:20:12.690Z",
+          "transaction_id": "txn_1",
+          "product": {
+            "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+            "name": "New",
+            "price_in_cents": 700,
+            "delivery_type": "service",
+            "image_url": null
+          }
+        },
+        "warning": "Order marked as completed but delivery failed",
+        "delivery_error": null
+      }
+    }
+  },
+  "orders.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "orders": [
+          {
+            "id": "1ab13be1-c068-4f95-8fe3-6eece8f57939",
+            "customer_email": "new@example.com",
+            "customer_name": null,
+            "status": "completed",
+            "amount_in_cents": 1400,
+            "quantity": 2,
+            "payment_method": null,
+            "payment_verified": true,
+            "delivered": false,
+            "transaction_id": "txn_1",
+            "created_at": "2026-12-28T23:20:12.690Z",
+            "product_id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+            "product": {
+              "id": "7bf2fd26-fd01-4912-aec8-38d680252a21",
+              "name": "New",
+              "price_in_cents": 700
+            }
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 3,
+          "total_pages": 3,
+          "has_more": true
+        }
+      }
+    }
+  },
+  "orders.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "order": {
+          "id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+          "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+          "product_id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+          "customer_email": "buyer+a@example.com",
+          "customer_name": "Buyer",
+          "amount_in_cents": 1999,
+          "quantity": 1,
+          "status": "completed",
+          "payment_method": "stripe",
+          "payment_verified": true,
+          "delivered": true,
+          "delivery_type": "serials",
+          "delivery_content": "{\"type\":\"serials\",\"serials\":[\"K\"]}",
+          "custom_fields": {
+            "cart_summary": "Key x1"
+          },
+          "delivered_at": "2026-12-25T23:19:56.524Z",
+          "created_at": "2026-12-25T23:19:56.524Z",
+          "updated_at": "2026-12-25T23:19:56.524Z",
+          "product": {
+            "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+            "name": "Key",
+            "price_in_cents": 1999,
+            "delivery_type": "serials"
+          }
+        }
+      }
+    }
+  },
+  "products.delete_conflict": {
+    "status": 409,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "409",
+        "message": "Cannot delete product with existing orders. Deactivate it instead by setting is_active to false",
+        "order_count": 1
+      }
+    }
+  },
+  "products.delete": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "deleted": true,
+        "product_id": "ddb732b7-d43f-455e-b7a5-0cc54e33b441",
+        "product_name": "N2"
+      }
+    }
+  },
+  "coupons.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "coupons": [
+          {
+            "id": "4a74d07c-51d7-444e-b842-941b1b304722",
+            "code": "HALF",
+            "type": "percentage",
+            "value": 12.5,
+            "minimum_purchase": 0,
+            "uses_count": 2,
+            "is_active": true,
+            "expires_at": null,
+            "created_at": "2026-12-24T23:19:56.524Z",
+            "updated_at": "2026-12-24T23:19:56.524Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 2,
+          "total_pages": 2
+        }
+      }
+    }
+  },
+  "coupons.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "4a74d07c-51d7-444e-b842-941b1b304722",
+        "code": "HALF",
+        "type": "percentage",
+        "value": 12.5,
+        "minimum_purchase": 0,
+        "uses_count": 2,
+        "is_active": true,
+        "expires_at": null,
+        "created_at": "2026-12-24T23:19:56.524Z",
+        "updated_at": "2026-12-24T23:19:56.524Z",
+        "analytics": {
+          "total_uses": 2,
+          "total_revenue_cents": 0,
+          "remaining_uses": null,
+          "is_expired": false
+        }
+      }
+    }
+  },
+  "coupons.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "88630281-f914-41a7-83c6-adadbe953443",
+        "code": "NEW",
+        "type": "percentage",
+        "value": 7.5,
+        "minimum_purchase": null,
+        "maximum_uses": null,
+        "uses_count": 0,
+        "is_active": true,
+        "expires_at": null,
+        "created_at": "2026-12-28T23:20:14.770Z",
+        "updated_at": "2026-12-28T23:20:14.770Z"
+      }
+    }
+  },
+  "coupons.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "88630281-f914-41a7-83c6-adadbe953443",
+        "code": "NEW",
+        "type": "percentage",
+        "value": 7.5,
+        "minimum_purchase": null,
+        "maximum_uses": null,
+        "uses_count": 0,
+        "is_active": false,
+        "expires_at": null,
+        "created_at": "2026-12-28T23:20:14.770Z",
+        "updated_at": "2026-12-28T23:20:14.773Z"
+      }
+    }
+  },
+  "coupons.delete": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "deleted": true,
+        "id": "88630281-f914-41a7-83c6-adadbe953443"
+      }
+    }
+  },
+  "customers.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "customers": [
+          {
+            "email": "buyer+a@example.com",
+            "name": "Buyer",
+            "total_orders": 1,
+            "completed_orders": 1,
+            "total_spent_cents": 1999,
+            "total_spent_formatted": "$19.99",
+            "first_order_at": "2026-12-25T23:19:56.524Z",
+            "last_order_at": "2026-12-25T23:19:56.524Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 3,
+          "total_pages": 3,
+          "has_more": true
+        }
+      }
+    }
+  },
+  "customers.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "customer": {
+          "email": "buyer+a@example.com",
+          "name": "Buyer",
+          "balance_in_cents": 1500,
+          "balance_formatted": "$15.00",
+          "stats": {
+            "total_orders": 1,
+            "completed_orders": 1,
+            "pending_orders": 0,
+            "canceled_orders": 0,
+            "refunded_orders": 0,
+            "total_spent_cents": 1999,
+            "total_spent_formatted": "$19.99",
+            "average_order_value_cents": 1999,
+            "average_order_value_formatted": "$19.99"
+          },
+          "first_order_at": "2026-12-25T23:19:56.524Z",
+          "last_order_at": "2026-12-25T23:19:56.524Z",
+          "payment_methods_used": [
+            "stripe"
+          ],
+          "top_products": [
+            {
+              "product_id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+              "product_name": "Key",
+              "quantity_purchased": 1,
+              "total_spent_cents": 1999,
+              "total_spent_formatted": "$19.99"
+            }
+          ]
+        },
+        "recent_orders": [
+          {
+            "id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+            "status": "completed",
+            "amount_in_cents": 1999,
+            "amount_formatted": "$19.99",
+            "quantity": 1,
+            "payment_method": "stripe",
+            "product": {
+              "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+              "name": "Key"
+            },
+            "created_at": "2026-12-25T23:19:56.524Z"
+          }
+        ]
+      }
+    }
+  },
+  "customers.topup": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "checkout_url": "https://checkout.sellium.site/checkout/3f334e33-f788-4515-b4a3-5ce4149fff06",
+        "order_id": "3f334e33-f788-4515-b4a3-5ce4149fff06",
+        "amount_cents": 2500,
+        "amount_formatted": "$25.00",
+        "currency": "USD",
+        "customer": {
+          "email": "buyer+a@example.com",
+          "balance_in_cents": 1500,
+          "balance_formatted": "$15.00"
+        },
+        "expires_at": "2026-12-29T00:20:14.805Z"
+      }
+    }
+  },
+  "checkout.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "checkout_url": "https://checkout.sellium.site/checkout/ccd558e1-7d41-489b-9ce3-eda45b775f52",
+        "checkout_id": "ccd558e1-7d41-489b-9ce3-eda45b775f52",
+        "order_id": "ccd558e1-7d41-489b-9ce3-eda45b775f52",
+        "payment_method": "stripe",
+        "expires_at": "2026-12-29T00:20:14.81Z"
+      }
+    }
+  },
+  "tickets.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "tickets": [
+          {
+            "id": "2059bd82-04df-488a-9a44-56ce54720b0b",
+            "subject": "Help",
+            "status": "open",
+            "priority": "medium",
+            "customer_email": "buyer+a@example.com",
+            "message_count": 1,
+            "order": {
+              "id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+              "amount_in_cents": 1999,
+              "status": "completed",
+              "product_name": "Key"
+            },
+            "created_at": "2026-12-27T23:19:56.524Z",
+            "updated_at": "2026-12-27T23:19:56.524Z",
+            "closed_at": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  },
+  "tickets.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "ticket": {
+          "id": "2059bd82-04df-488a-9a44-56ce54720b0b",
+          "subject": "Help",
+          "status": "open",
+          "priority": "medium",
+          "customer_email": "buyer+a@example.com",
+          "order": {
+            "id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+            "amount_in_cents": 1999,
+            "status": "completed",
+            "product_name": "Key"
+          },
+          "created_at": "2026-12-27T23:19:56.524Z",
+          "updated_at": "2026-12-27T23:19:56.524Z",
+          "closed_at": null
+        },
+        "messages": [
+          {
+            "id": "3ee74dbe-187c-4c2c-a779-bb37989d8631",
+            "message": "Hi",
+            "sender_type": "customer",
+            "sender_email": "buyer+a@example.com",
+            "created_at": "2026-12-27T23:19:56.524Z"
+          }
+        ]
+      }
+    }
+  },
+  "tickets.reply": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "message": {
+          "id": "b6b1d16c-7e5c-4146-b796-552567c2e6f2",
+          "ticket_id": "2059bd82-04df-488a-9a44-56ce54720b0b",
+          "message": "Hello",
+          "sender_type": "store",
+          "sender_email": "help@example.com",
+          "created_at": "2026-12-28T23:20:14.823Z"
+        },
+        "ticket_status": "awaiting_customer"
+      }
+    }
+  },
+  "tickets.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "ticket": {
+          "id": "2059bd82-04df-488a-9a44-56ce54720b0b",
+          "subject": "Help",
+          "status": "closed",
+          "priority": "medium",
+          "customer_email": "buyer+a@example.com",
+          "customer_name": null,
+          "created_at": "2026-12-27T23:19:56.524Z",
+          "updated_at": "2026-12-27T23:19:56.524Z",
+          "closed_at": "2026-12-28T23:20:14.826Z"
+        }
+      }
+    }
+  },
+  "feedback.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "feedback": [
+          {
+            "id": "6bd609cb-2c74-4484-8458-dde3d4d7c439",
+            "customer_email": "buyer+a@example.com",
+            "message": "Great",
+            "rating": 5,
+            "is_visible": true,
+            "created_at": "2026-12-26T23:19:56.524Z",
+            "order_id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+            "response": null,
+            "responded_at": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  },
+  "feedback.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6bd609cb-2c74-4484-8458-dde3d4d7c439",
+        "store_id": "27e19544-93bd-4a86-aae5-1058cbbff5a3",
+        "order_id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+        "customer_email": "buyer+a@example.com",
+        "message": "Great",
+        "rating": 5,
+        "is_visible": true,
+        "created_at": "2026-12-26T23:19:56.524Z",
+        "response": null,
+        "responded_at": null,
+        "order": {
+          "id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+          "amount_in_cents": 1999,
+          "status": "completed",
+          "created_at": "2026-12-25T23:19:56.524Z",
+          "product": {
+            "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+            "name": "Key"
+          }
+        }
+      }
+    }
+  },
+  "feedback.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "6bd609cb-2c74-4484-8458-dde3d4d7c439",
+        "customer_email": "buyer+a@example.com",
+        "message": "Great",
+        "rating": 5,
+        "is_visible": true,
+        "created_at": "2026-12-26T23:19:56.524Z",
+        "order_id": "abdc3e7c-a5fd-461a-9592-a8c17165cad3",
+        "response": "Thanks",
+        "responded_at": "2026-12-28T23:20:14.836Z"
+      }
+    }
+  },
+  "groups.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "groups": [
+          {
+            "id": "33768cf9-f96f-4317-b22e-e21dbbead4c7",
+            "name": "Seeded",
+            "display_order": 1,
+            "is_active": true,
+            "product_count": 1,
+            "created_at": "2026-12-19T23:19:56.524Z",
+            "updated_at": "2026-12-19T23:19:56.524Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  },
+  "groups.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "group": {
+          "id": "33768cf9-f96f-4317-b22e-e21dbbead4c7",
+          "name": "Seeded",
+          "display_order": 1,
+          "is_active": true,
+          "product_count": 1,
+          "products": [
+            {
+              "id": "6ddef88f-e363-4eb4-a2b5-29149a54b0e0",
+              "name": "Key",
+              "price_in_cents": 1999,
+              "is_active": true,
+              "stock_quantity": null,
+              "created_at": "2026-12-20T23:19:56.524Z"
+            }
+          ],
+          "created_at": "2026-12-19T23:19:56.524Z",
+          "updated_at": "2026-12-19T23:19:56.524Z"
+        }
+      }
+    }
+  },
+  "groups.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "group": {
+          "id": "892aec4f-9623-4dc0-8061-39eda265c109",
+          "name": "G",
+          "description": null,
+          "image_url": null,
+          "display_order": 2,
+          "is_active": true,
+          "product_count": 0,
+          "created_at": "2026-12-28T23:20:14.847Z",
+          "updated_at": "2026-12-28T23:20:14.847Z"
+        }
+      }
+    }
+  },
+  "groups.update": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "group": {
+          "id": "892aec4f-9623-4dc0-8061-39eda265c109",
+          "name": "G2",
+          "description": null,
+          "image_url": null,
+          "display_order": 2,
+          "is_active": true,
+          "product_count": 0,
+          "created_at": "2026-12-28T23:20:14.847Z",
+          "updated_at": "2026-12-28T23:20:14.850Z"
+        }
+      }
+    }
+  },
+  "groups.delete": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "deleted": true,
+        "group_id": "892aec4f-9623-4dc0-8061-39eda265c109"
+      }
+    }
+  },
+  "blacklist.list": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "entries": [
+          {
+            "id": "a0468505-ef5c-489f-bdbe-ff349110bbfc",
+            "type": "country",
+            "value": "KP",
+            "reason": null,
+            "created_at": "2026-12-23T23:19:56.524Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 1,
+          "total": 1,
+          "total_pages": 1
+        }
+      }
+    }
+  },
+  "blacklist.get": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "a0468505-ef5c-489f-bdbe-ff349110bbfc",
+        "type": "country",
+        "value": "KP",
+        "reason": null,
+        "created_at": "2026-12-23T23:19:56.524Z"
+      }
+    }
+  },
+  "blacklist.create": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "id": "cb90c58e-389f-478b-9656-9e034800ff9f",
+        "type": "email",
+        "value": "bad@example.com",
+        "reason": null,
+        "created_at": "2026-12-28T23:20:14.864Z"
+      }
+    }
+  },
+  "blacklist.delete": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": {
+        "deleted": true
+      }
+    }
+  },
+  "error.missing_fields": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "400",
+        "message": "Missing required fields: price_in_cents, delivery_type",
+        "missing_fields": [
+          "price_in_cents",
+          "delivery_type"
+        ]
+      }
+    }
+  },
+  "error.unauthorized": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "UNAUTHORIZED",
+        "message": "Invalid API key"
+      }
+    }
+  },
+  "error.forbidden": {
+    "status": 403,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "This API key is read-only (missing \"write\" permission)."
+      }
+    }
+  },
+  "error.rate_limited": {
+    "status": 429,
+    "retry_after": "21582",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "429",
+        "message": "Rate limit exceeded",
+        "retryAfter": 21582
+      }
+    }
+  },
+  "error.method_not_allowed": {
+    "status": 405,
+    "body": null
+  }
+}

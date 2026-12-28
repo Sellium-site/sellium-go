@@ -15,7 +15,7 @@ func NewProducts(c *core.Client) *ProductsService { return &ProductsService{c: c
 type ListProductsParams struct {
 	Page    int
 	Limit   int
-	Active  *bool
+	Active  *bool // false also returns inactive products, it does not hide active ones
 	GroupID string
 }
 
@@ -85,6 +85,7 @@ type CreateProductRequest struct {
 	VolumeDiscounts any `json:"volume_discounts,omitempty"`
 	PaymentMethods  any `json:"payment_methods,omitempty"`
 	WebhookURLs     any `json:"webhook_urls,omitempty"`
+	Variants        any `json:"variants,omitempty"` // []core.ProductVariant
 }
 
 type GetProductResponse struct {
@@ -102,7 +103,7 @@ func (s *ProductsService) Create(ctx context.Context, req CreateProductRequest) 
 
 func (s *ProductsService) Get(ctx context.Context, productID string) (*GetProductResponse, *core.ResponseMeta, error) {
 	var out GetProductResponse
-	meta, err := s.c.Do(ctx, "GET", "/products/"+productID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/products/"+url.PathEscape(productID), nil, nil, &out)
 	return &out, meta, err
 }
 
@@ -141,11 +142,21 @@ type UpdateProductRequest struct {
 	VolumeDiscounts any `json:"volume_discounts,omitempty"`
 	PaymentMethods  any `json:"payment_methods,omitempty"`
 	WebhookURLs     any `json:"webhook_urls,omitempty"`
+	Variants        any `json:"variants,omitempty"` // []core.ProductVariant
+
+	// NullFields names JSON fields to send as null, which clears the stored
+	// value, for example "stock_quantity".
+	NullFields []string `json:"-"`
+}
+
+func (r UpdateProductRequest) MarshalJSON() ([]byte, error) {
+	type plain UpdateProductRequest
+	return core.MarshalWithNulls(plain(r), r.NullFields)
 }
 
 func (s *ProductsService) Update(ctx context.Context, productID string, req UpdateProductRequest) (*GetProductResponse, *core.ResponseMeta, error) {
 	var out GetProductResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/products/"+productID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/products/"+url.PathEscape(productID), nil, req, &out)
 	return &out, meta, err
 }
 
@@ -160,6 +171,6 @@ type DeleteProductResponse struct {
 
 func (s *ProductsService) Delete(ctx context.Context, productID string) (*DeleteProductResponse, *core.ResponseMeta, error) {
 	var out DeleteProductResponse
-	meta, err := s.c.Do(ctx, "DELETE", "/products/"+productID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "DELETE", "/products/"+url.PathEscape(productID), nil, nil, &out)
 	return &out, meta, err
 }

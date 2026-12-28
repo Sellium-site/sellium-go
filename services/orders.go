@@ -15,9 +15,9 @@ func NewOrders(c *core.Client) *OrdersService { return &OrdersService{c: c} }
 type ListOrdersParams struct {
 	Page          int
 	Limit         int
-	Status        string
+	Status        string // pending|completed|canceled|refunded
 	ProductID     string
-	CustomerEmail string
+	CustomerEmail string // exact match, case-insensitive
 }
 
 type ListOrdersResponse struct {
@@ -60,7 +60,7 @@ type CreateOrderRequest struct {
 
 	CustomerName  string `json:"customer_name,omitempty"`
 	PaymentMethod string `json:"payment_method,omitempty"` // stripe|paypal|crypto|cashapp
-	CustomFields  any    `json:"custom_fields,omitempty"`  // docs: object
+	CustomFields  any    `json:"custom_fields,omitempty"`  // a JSON object
 	AffiliateCode string `json:"affiliate_code,omitempty"`
 }
 
@@ -79,7 +79,7 @@ func (s *OrdersService) Create(ctx context.Context, req CreateOrderRequest) (*Or
 
 func (s *OrdersService) Get(ctx context.Context, orderID string) (*OrderResponse, *core.ResponseMeta, error) {
 	var out OrderResponse
-	meta, err := s.c.Do(ctx, "GET", "/orders/"+orderID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/orders/"+url.PathEscape(orderID), nil, nil, &out)
 	return &out, meta, err
 }
 
@@ -102,10 +102,11 @@ type UpdateOrderResponse struct {
 
 func (s *OrdersService) Update(ctx context.Context, orderID string, req UpdateOrderRequest) (*UpdateOrderResponse, *core.ResponseMeta, error) {
 	var out UpdateOrderResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/orders/"+orderID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/orders/"+url.PathEscape(orderID), nil, req, &out)
 	return &out, meta, err
 }
 
+// Deprecated: the API has no DELETE /orders/{id}.
 type DeleteOrderResponse struct {
 	Success bool `json:"success"`
 	Data    struct {
@@ -114,8 +115,12 @@ type DeleteOrderResponse struct {
 	} `json:"data"`
 }
 
+// Delete always fails with a 405 *core.APIError: orders cannot be deleted through
+// the API.
+//
+// Deprecated: use Update with status "canceled" instead.
 func (s *OrdersService) Delete(ctx context.Context, orderID string) (*DeleteOrderResponse, *core.ResponseMeta, error) {
 	var out DeleteOrderResponse
-	meta, err := s.c.Do(ctx, "DELETE", "/orders/"+orderID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "DELETE", "/orders/"+url.PathEscape(orderID), nil, nil, &out)
 	return &out, meta, err
 }

@@ -17,6 +17,7 @@ type Client struct {
 	Tickets   *services.TicketsService
 	Blacklist *services.BlacklistService
 	Groups    *services.GroupsService
+	Checkout  *services.CheckoutService
 }
 
 func (c *Client) Core() *core.Client { return c.core }
@@ -26,6 +27,7 @@ type (
 	Store            = core.Store
 	StoreStats       = core.StoreStats
 	Product          = core.Product
+	ProductVariant   = core.ProductVariant
 	Coupon           = core.Coupon
 	CouponAnalytics  = core.CouponAnalytics
 	Order            = core.Order
@@ -49,6 +51,11 @@ type (
 	GroupProductMini = core.GroupProductMini
 
 	Pagination = core.Pagination
+
+	Checkout     = core.Checkout
+	BalanceTopup = core.BalanceTopup
+
+	WebhookPayload = core.WebhookPayload
 )
 
 type (
@@ -63,6 +70,22 @@ var (
 	WithHTTPClient = core.WithHTTPClient
 	WithUserAgent  = core.WithUserAgent
 )
+
+const (
+	Version        = core.Version
+	DefaultBaseURL = core.DefaultBaseURL
+
+	WebhookSignatureHeader         = core.WebhookSignatureHeader
+	WebhookEventHeader             = core.WebhookEventHeader
+	WebhookTimestampHeader         = core.WebhookTimestampHeader
+	DynamicDeliverySignatureHeader = core.DynamicDeliverySignatureHeader
+)
+
+// VerifyWebhookSignature checks a webhook signature against the raw request
+// body. See core.VerifyWebhookSignature.
+func VerifyWebhookSignature(rawBody []byte, signature, secret string) bool {
+	return core.VerifyWebhookSignature(rawBody, signature, secret)
+}
 
 type (
 	// Query params
@@ -100,6 +123,12 @@ type (
 	// Groups
 	CreateGroupRequest = services.CreateGroupRequest
 	UpdateGroupRequest = services.UpdateGroupRequest
+
+	// Checkout
+	CreateCheckoutRequest = services.CreateCheckoutRequest
+
+	// Customers
+	TopupBalanceRequest = services.TopupBalanceRequest
 )
 
 func NewClient(apiKey, storeID string, opts ...Option) *Client {
@@ -116,5 +145,6 @@ func NewClient(apiKey, storeID string, opts ...Option) *Client {
 		Tickets:   services.NewTickets(cc),
 		Blacklist: services.NewBlacklist(cc),
 		Groups:    services.NewGroups(cc),
+		Checkout:  services.NewCheckout(cc),
 	}
 }

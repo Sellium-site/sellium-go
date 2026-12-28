@@ -63,7 +63,7 @@ type GetTicketResponse struct {
 
 func (s *TicketsService) Get(ctx context.Context, ticketID string) (*GetTicketResponse, *core.ResponseMeta, error) {
 	var out GetTicketResponse
-	meta, err := s.c.Do(ctx, "GET", "/tickets/"+ticketID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/tickets/"+url.PathEscape(ticketID), nil, nil, &out)
 	return &out, meta, err
 }
 
@@ -82,7 +82,7 @@ type ReplyTicketResponse struct {
 
 func (s *TicketsService) Reply(ctx context.Context, ticketID string, req ReplyTicketRequest) (*ReplyTicketResponse, *core.ResponseMeta, error) {
 	var out ReplyTicketResponse
-	meta, err := s.c.Do(ctx, "POST", "/tickets/"+ticketID+"/reply", nil, req, &out)
+	meta, err := s.c.Do(ctx, "POST", "/tickets/"+url.PathEscape(ticketID)+"/reply", nil, req, &out)
 	return &out, meta, err
 }
 
@@ -100,6 +100,6 @@ type UpdateTicketResponse struct {
 
 func (s *TicketsService) Update(ctx context.Context, ticketID string, req UpdateTicketRequest) (*UpdateTicketResponse, *core.ResponseMeta, error) {
 	var out UpdateTicketResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/tickets/"+ticketID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/tickets/"+url.PathEscape(ticketID), nil, req, &out)
 	return &out, meta, err
 }

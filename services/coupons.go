@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"encoding/json"
 	"net/url"
 	"strconv"
 
@@ -49,9 +50,9 @@ func (s *CouponsService) List(ctx context.Context, p *ListCouponsParams) (*ListC
 }
 
 type CreateCouponRequest struct {
-	Code  string `json:"code"`
-	Type  string `json:"type"`  // percentage|fixed
-	Value int    `json:"value"` // percentage 1-100, fixed cents
+	Code  string  `json:"code"`
+	Type  string  `json:"type"`  // percentage|fixed
+	Value float64 `json:"value"` // percent off (up to 100, may be fractional) or cents
 
 	MinimumPurchase *int    `json:"minimum_purchase,omitempty"`
 	MaximumUses     *int    `json:"maximum_uses,omitempty"`
@@ -62,6 +63,19 @@ type CreateCouponRequest struct {
 type CouponResponse struct {
 	Success bool `json:"success"`
 	Data    any  `json:"data"`
+}
+
+// Coupon returns Data as a typed coupon.
+func (r *CouponResponse) Coupon() (*core.Coupon, error) {
+	b, err := json.Marshal(r.Data)
+	if err != nil {
+		return nil, err
+	}
+	var c core.Coupon
+	if err := json.Unmarshal(b, &c); err != nil {
+		return nil, err
+	}
+	return &c, nil
 }
 
 func (s *CouponsService) Create(ctx context.Context, req CreateCouponRequest) (*CouponResponse, *core.ResponseMeta, error) {
@@ -77,23 +91,32 @@ type GetCouponResponse struct {
 
 func (s *CouponsService) Get(ctx context.Context, couponID string) (*GetCouponResponse, *core.ResponseMeta, error) {
 	var out GetCouponResponse
-	meta, err := s.c.Do(ctx, "GET", "/coupons/"+couponID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/coupons/"+url.PathEscape(couponID), nil, nil, &out)
 	return &out, meta, err
 }
 
 type UpdateCouponRequest struct {
-	Code            *string `json:"code,omitempty"`
-	Type            *string `json:"type,omitempty"`
-	Value           *int    `json:"value,omitempty"`
-	MinimumPurchase *int    `json:"minimum_purchase,omitempty"`
-	MaximumUses     *int    `json:"maximum_uses,omitempty"`
-	IsActive        *bool   `json:"is_active,omitempty"`
-	ExpiresAt       *string `json:"expires_at,omitempty"`
+	Code            *string  `json:"code,omitempty"`
+	Type            *string  `json:"type,omitempty"`
+	Value           *float64 `json:"value,omitempty"`
+	MinimumPurchase *int     `json:"minimum_purchase,omitempty"`
+	MaximumUses     *int     `json:"maximum_uses,omitempty"`
+	IsActive        *bool    `json:"is_active,omitempty"`
+	ExpiresAt       *string  `json:"expires_at,omitempty"`
+
+	// NullFields names JSON fields to send as null, which clears the stored
+	// value, for example "expires_at".
+	NullFields []string `json:"-"`
+}
+
+func (r UpdateCouponRequest) MarshalJSON() ([]byte, error) {
+	type plain UpdateCouponRequest
+	return core.MarshalWithNulls(plain(r), r.NullFields)
 }
 
 func (s *CouponsService) Update(ctx context.Context, couponID string, req UpdateCouponRequest) (*CouponResponse, *core.ResponseMeta, error) {
 	var out CouponResponse
-	meta, err := s.c.Do(ctx, "PATCH", "/coupons/"+couponID, nil, req, &out)
+	meta, err := s.c.Do(ctx, "PATCH", "/coupons/"+url.PathEscape(couponID), nil, req, &out)
 	return &out, meta, err
 }
 
@@ -107,6 +130,6 @@ type DeleteCouponResponse struct {
 
 func (s *CouponsService) Delete(ctx context.Context, couponID string) (*DeleteCouponResponse, *core.ResponseMeta, error) {
 	var out DeleteCouponResponse
-	meta, err := s.c.Do(ctx, "DELETE", "/coupons/"+couponID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "DELETE", "/coupons/"+url.PathEscape(couponID), nil, nil, &out)
 	return &out, meta, err
 }

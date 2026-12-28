@@ -56,7 +56,7 @@ type GetBlacklistEntryResponse struct {
 
 func (s *BlacklistService) Get(ctx context.Context, entryID string) (*GetBlacklistEntryResponse, *core.ResponseMeta, error) {
 	var out GetBlacklistEntryResponse
-	meta, err := s.c.Do(ctx, "GET", "/blacklist/"+entryID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "GET", "/blacklist/"+url.PathEscape(entryID), nil, nil, &out)
 	return &out, meta, err
 }
 
@@ -86,6 +86,6 @@ type DeleteBlacklistEntryResponse struct {
 
 func (s *BlacklistService) Delete(ctx context.Context, entryID string) (*DeleteBlacklistEntryResponse, *core.ResponseMeta, error) {
 	var out DeleteBlacklistEntryResponse
-	meta, err := s.c.Do(ctx, "DELETE", "/blacklist/"+entryID, nil, nil, &out)
+	meta, err := s.c.Do(ctx, "DELETE", "/blacklist/"+url.PathEscape(entryID), nil, nil, &out)
 	return &out, meta, err
 }
